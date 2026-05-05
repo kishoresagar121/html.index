@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sri Chaitanya High School</title>
+  <!-- Internal CSS for styling -->
+  <style>
+    /* Root variables for color theme */
+    :root {
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --background: #f8fafc;
+      --white: #fff;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: #1e293b;
+    }
+
+    /* Header and Navigation */
+    header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+    .navbar h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      padding-bottom: 3px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    nav a:hover {
+      border-bottom: 2px solid var(--accent);
+      color: var(--accent);
+    }
+
+    /* Banner / Home */
+    #home {
+      text-align: center;
+      padding: 2.5rem 1rem 2rem 1rem;
+      background: var(--white);
+    }
+    #home img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 10px;
+      margin: 1.2rem 0;
+      box-shadow: 0 2px 16px rgba(37, 99, 235, 0.12);
+    }
+    .welcome-btn {
+      margin-top: 1rem;
+      padding: 0.8rem 1.6rem;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .welcome-btn:hover {
+      background: #174291;
+    }
+
+    /* Sections */
+    section {
+      margin: 2rem 0;
+      background: var(--white);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.05);
+      padding: 2rem 1rem;
+    }
+    section h2 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    /* Courses */
+    .courses-list {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1.2rem;
+    }
+    .course-card {
+      background: var(--background);
+      padding: 1rem;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(30, 58, 138, 0.07);
+      min-width: 220px;
+      flex: 1 1 220px;
+      transition: box-shadow 0.2s;
+    }
+    .course-card:hover {
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Contact Form */
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid #dbeafe;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--background);
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+    .error {
+      color: #dc2626;
+      font-size: 0.92rem;
+      margin-top: 0.3rem;
+    }
+    .success {
+      color: #16a34a;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .contact-btn {
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .contact-btn:hover {
+      background: #174291;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 700px) {
+      .courses-list {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        width: 100%;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 0.5rem;
+      }
+      header {
+        padding-bottom: 0.4rem;
+      }
+      .container {
+        padding: 0 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER SECTION with Navigation -->
+  <header>
+    <div class="container navbar">
+      <h1>Blue Valley High School</h1>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOME Section -->
+  <section id="home">
+    <h2>Welcome to Blue Valley High School</h2>
+    <img src="https://images.unsplash.com/photo-1503676382389-4809596d5290?q=80&w=700" alt="School Banner">
+    <p>
+      At Blue Valley High School, we are dedicated to nurturing minds and encouraging growth in a supportive environment.
+    </p>
+    <!-- Simple interactive feature button -->
+    <button class="welcome-btn" id="welcomeBtn">Click Me!</button>
+    <div id="welcomeMessage" style="margin-top:1rem; font-weight:600; color: var(--accent);"></div>
+  </section>
+
+  <!-- ABOUT Section -->
+  <section id="about" class="container">
+    <h2>About Us</h2>
+    <p>
+      Established in 1992, Blue Valley High School has been recognized for its academic excellence and all-round student development.
+      Our mission is to foster curiosity, creativity, and character in every learner. With experienced teachers and modern facilities,
+      we inspire students to achieve their potential and become responsible citizens.
+    </p>
+  </section>
+
+  <!-- COURSES Section -->
+  <section id="courses" class="container">
+    <h2>Our Courses</h2>
+    <div class="courses-list">
+      <!-- Course 1 -->
+      <div class="course-card">
+        <h3>Science & Technology</h3>
+        <ul>
+          <li>Physics, Chemistry, Biology</li>
+          <li>Robotics & Programming</li>
+          <li>Lab Work</li>
+        </ul>
+      </div>
+      <!-- Course 2 -->
+      <div class="course-card">
+        <h3>Arts & Humanities</h3>
+        <ul>
+          <li>History, Geography</li>
+          <li>Languages (English, Spanish, French)</li>
+          <li>Music & Visual Arts</li>
+        </ul>
+      </div>
+      <!-- Course 3 -->
+      <div class="course-card">
+        <h3>Sports & Health</h3>
+        <ul>
+          <li>Soccer, Basketball, Athletics</li>
+          <li>Health Education</li>
+          <li>Fitness Programs</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT Section -->
+  <section id="contact" class="container">
+    <h2>Contact Us</h2>
+    <form id="contactForm" novalidate>
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input type="text" id="name" name="name" required>
+        <div class="error" id="nameError"></div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required>
+        <div class="error" id="emailError"></div>
+      </div>
+      <div class="form-group">
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <div class="error" id="messageError"></div>
+      </div>
+      <button type="submit" class="contact-btn">Send</button>
+      <div class="success" id="formSuccess"></div>
+    </form>
+  </section>
+
+  <!-- Internal JavaScript for interactivity and validation -->
+  <script>
+    // NAVIGATION SMOOTH SCROLL (for better UX)
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        // Smooth scroll to sections
+        const href = this.getAttribute('href');
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // INTERACTIVE FEATURE: Welcome button
+    const welcomeBtn = document.getElementById('welcomeBtn');
+    const welcomeMsg = document.getElementById('welcomeMessage');
+    welcomeBtn.addEventListener('click', function() {
+      welcomeMsg.textContent = "Welcome to our school!";
+      // Optionally: clear after 3s
+      setTimeout(() => { welcomeMsg.textContent = ''; }, 3000);
+    });
+
+    // CONTACT FORM VALIDATION
+    const form = document.getElementById('contactForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const messageInput = document.getElementById('message');
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const messageError = document.getElementById('messageError');
+    const formSuccess = document.getElementById('formSuccess');
+
+    // Email validation using regex
+    function isValidEmail(email) {
+      // Simple regex for demonstration (not exhaustive)
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // Prevent default form submission
+
+      // Clear previous errors
+      nameError.textContent = "";
+      emailError.textContent = "";
+      messageError.textContent = "";
+      formSuccess.textContent = "";
+
+      // Get values and trim whitespace
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = messageInput.value.trim();
+
+      // Flag to check if form is valid
+      let valid = true;
+
+      // Validate Name
+      if (name === "") {
+        nameError.textContent = "Please enter your name.";
+        valid = false;
+      }
+
+      // Validate Email
+      if (email === "") {
+        emailError.textContent = "Please enter your email.";
+        valid = false;
+      } else if (!isValidEmail(email)) {
+        emailError.textContent = "Please enter a valid email address.";
+        valid = false;
+      }
+
+      // Validate Message
+      if*
+
